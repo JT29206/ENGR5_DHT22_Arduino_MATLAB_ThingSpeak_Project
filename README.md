@@ -131,8 +131,9 @@ For MATLAB Online:
 2. Sign in using your MathWorks account.
 3. Connect the Arduino to the same computer on which the web browser is running.
 4. Install **MATLAB Connector for Hardware Connectivity**.
-5. Start MATLAB Connector and allow it to access the Arduino’s serial port.
-6. In MATLAB Online, check the available ports:
+5. Go to your command window: >>arduinosetup
+6. Start MATLAB Connector and allow it to access the Arduino’s serial port.
+7. In MATLAB Online, check the available ports:
 
    ```matlab
    serialportlist("available")
