@@ -7,21 +7,21 @@ DHT dht(DHTPIN, DHTTYPE);
 
 void setup() {
   Serial.begin(9600);
-  Serial.println("DHT22 Sensor Reading...");
   dht.begin();
 }
 
 void loop() {
   float humidity = dht.readHumidity();
   float tempC = dht.readTemperature();
-  float tempF = dht.readTemperature(true);
 
+  // Check whether the readings are valid
   if (isnan(humidity) || isnan(tempC)) {
     Serial.println("Failed to read from DHT22 sensor!");
+    delay(2000);
     return;
   }
 
-  // Send as comma-separated values (for MATLAB)
+  // Send comma-separated values to MATLAB
   Serial.print(tempC);
   Serial.print(",");
   Serial.println(humidity);
